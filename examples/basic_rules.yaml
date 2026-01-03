@@ -1,0 +1,52 @@
+# Example Basic Firewall Rules
+
+- id: "example_001"
+  name: "Allow outbound HTTPS"
+  action: allow
+  priority: 100
+  conditions:
+    protocol: tcp
+    src_port: any
+    dst_port: 443
+  log: false
+  enabled: true
+
+- id: "example_002"
+  name: "Allow inbound HTTP on port 80"
+  action: allow
+  priority: 90
+  conditions:
+    protocol: tcp
+    dst_port: 80
+  log: true
+  enabled: true
+
+- id: "example_003"
+  name: "Block specific IP range"
+  action: deny
+  priority: 80
+  conditions:
+    src_ip: "192.168.100.0/24"
+  log: true
+  enabled: true
+
+- id: "example_004"
+  name: "Allow port range for gaming"
+  action: allow
+  priority: 70
+  conditions:
+    protocol: udp
+    dst_port: "6000-7000"
+  log: false
+  enabled: true
+
+- id: "example_005"
+  name: "Block ICMP from external"
+  action: deny
+  priority: 60
+  conditions:
+    protocol: icmp
+    src_ip: "!10.0.0.0/8"
+  log: true
+  enabled: true
+

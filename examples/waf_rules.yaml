@@ -1,0 +1,41 @@
+# Example WAF Rules Configuration
+# These are additional WAF rules beyond the default ones
+
+# Note: WAF rules are typically defined in code, but this shows
+# the structure for custom rules that can be added via API
+
+custom_waf_rules:
+  - rule_id: "waf_custom_1"
+    name: "Block specific user agent"
+    pattern: "(?i)(badbot|malicious)"
+    attack_type: "suspicious_user_agent"
+    severity: "medium"
+
+  - rule_id: "waf_custom_2"
+    name: "Block file upload attempts"
+    pattern: "(?i)(multipart/form-data.*\\.(php|exe|sh|bat))"
+    attack_type: "file_upload"
+    severity: "high"
+
+  - rule_id: "waf_custom_3"
+    name: "Block directory enumeration"
+    pattern: "(?i)(/etc/passwd|/proc/self|/windows/system32)"
+    attack_type: "directory_enumeration"
+    severity: "medium"
+
+# Example WAF configuration
+waf_config:
+  rate_limiting:
+    enabled: true
+    max_requests_per_minute: 100
+    max_requests_per_hour: 1000
+  
+  ip_blocking:
+    enabled: true
+    auto_block_on_violations: 3
+    block_duration_minutes: 60
+  
+  logging:
+    log_all_requests: false
+    log_blocked_only: true
+

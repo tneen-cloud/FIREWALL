@@ -1,0 +1,48 @@
+# Privacy-Enhancing Firewall Rules
+# These rules help protect your IP address and location privacy
+
+- id: "privacy_block_tracking"
+  name: "Block Known Tracking Services"
+  action: deny
+  priority: 600
+  conditions:
+    protocol: tcp
+    dst_port: "80,443"
+    # Note: Add specific tracking service IPs here
+    # You can find these by looking up domains like:
+    # - google-analytics.com
+    # - doubleclick.net
+    # - facebook.com (tracking pixels)
+  log: true
+  enabled: false  # Enable manually after adding specific IPs
+
+- id: "privacy_block_webrtc"
+  name: "Block WebRTC IP Leak Attempts"
+  action: deny
+  priority: 550
+  conditions:
+    protocol: tcp
+    layer7:
+      protocol: http
+      pattern: ".*webrtc.*|.*stun.*|.*turn.*"
+  log: true
+  enabled: true
+
+- id: "privacy_block_geolocation_apis"
+  name: "Block Geolocation API Requests"
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    layer7:
+      protocol: http
+      pattern: ".*geolocation.*|.*location.*|.*geoip.*"
+  log: true
+  enabled: true
+
+# Note: For maximum privacy, also consider:
+# 1. Using a VPN service
+# 2. Using Tor browser
+# 3. Disabling WebRTC in your browser settings
+# 4. Using privacy-focused browsers (Firefox, Brave)
+

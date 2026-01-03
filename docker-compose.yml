@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  firewall-api:
+    build:
+      context: ./python_api
+      dockerfile: Dockerfile
+    container_name: firewall-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    environment:
+      - CONFIG_DIR=/app/config
+      - LOG_DIR=/app/logs
+    restart: unless-stopped
+    networks:
+      - firewall-network
+
+  # Note: Rust engine requires privileged mode and host network
+  # for packet capture. Run separately with:
+  # sudo ./rust_engine/target/release/firewall-engine --config config/firewall.yaml
+
+networks:
+  firewall-network:
+    driver: bridge
+

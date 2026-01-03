@@ -1,0 +1,56 @@
+# Rules to Block IP Checking and Geolocation Services
+# These rules help prevent your IP from being checked by common services
+
+# Common "What is my IP" services to block:
+# - whatismyipaddress.com
+# - whatismyip.com
+# - iplocation.net
+# - ip-api.com
+# - ipinfo.io
+# - geoiplookup.net
+
+# Note: To use these rules, you need to:
+# 1. Find the IP addresses of these services
+# 2. Add them to the dst_ip conditions below
+# 3. Or use DNS blocking at router level
+
+- id: "block_ip_checker_1"
+  name: "Block IP Checking Services - whatismyipaddress.com"
+  action: deny
+  priority: 700
+  conditions:
+    protocol: tcp
+    dst_port: "80,443"
+    # Add IP addresses here after looking them up
+    # Use: nslookup whatismyipaddress.com
+    dst_ip: "0.0.0.0"  # Replace with actual IP
+  log: true
+  enabled: false  # Enable after adding real IPs
+
+- id: "block_ip_checker_2"
+  name: "Block IP Checking Services - whatismyip.com"
+  action: deny
+  priority: 700
+  conditions:
+    protocol: tcp
+    dst_port: "80,443"
+    dst_ip: "0.0.0.0"  # Replace with actual IP
+  log: true
+  enabled: false
+
+- id: "block_geolocation_apis"
+  name: "Block Geolocation API Requests"
+  action: deny
+  priority: 650
+  conditions:
+    protocol: tcp
+    layer7:
+      protocol: http
+      pattern: ".*/json/|.*/geo|.*/location|.*ipapi|.*ipinfo"
+  log: true
+  enabled: true
+
+# Better approach: Use browser-level blocking
+# Install uBlock Origin or Privacy Badger browser extensions
+# They block these services automatically
+

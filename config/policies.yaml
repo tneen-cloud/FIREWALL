@@ -1,0 +1,66 @@
+# Micro-Segmentation Policies
+
+# Network Segments
+segments:
+  - name: "web_tier"
+    cidr: "10.0.1.0/24"
+    tags: ["web", "public"]
+    metadata:
+      description: "Web server tier"
+      environment: "production"
+
+  - name: "app_tier"
+    cidr: "10.0.2.0/24"
+    tags: ["application", "internal"]
+    metadata:
+      description: "Application server tier"
+      environment: "production"
+
+  - name: "db_tier"
+    cidr: "10.0.3.0/24"
+    tags: ["database", "internal"]
+    metadata:
+      description: "Database tier"
+      environment: "production"
+
+  - name: "admin_network"
+    cidr: "10.0.10.0/24"
+    tags: ["admin", "management"]
+    metadata:
+      description: "Administrative network"
+      environment: "production"
+
+# Segmentation Policies
+policies:
+  - policy_id: "policy_001"
+    name: "Web tier to App tier"
+    source_segments: ["web_tier"]
+    destination_segments: ["app_tier"]
+    allowed_ports: [8080, 8443]
+    allowed_protocols: ["tcp"]
+    action: allow
+
+  - policy_id: "policy_002"
+    name: "App tier to DB tier"
+    source_segments: ["app_tier"]
+    destination_segments: ["db_tier"]
+    allowed_ports: [3306, 5432, 27017]
+    allowed_protocols: ["tcp"]
+    action: allow
+
+  - policy_id: "policy_003"
+    name: "Admin to all tiers"
+    source_segments: ["admin_network"]
+    destination_segments: ["*"]
+    allowed_ports: []
+    allowed_protocols: ["tcp", "udp"]
+    action: allow
+
+  - policy_id: "policy_004"
+    name: "Deny direct web to DB"
+    source_segments: ["web_tier"]
+    destination_segments: ["db_tier"]
+    allowed_ports: []
+    allowed_protocols: []
+    action: deny
+

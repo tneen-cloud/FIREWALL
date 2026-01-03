@@ -1,0 +1,66 @@
+# Firewall Main Configuration
+
+# Network interface to monitor
+# Find your interface with: ip link show
+interface: "wlp58s0"
+
+# Timeouts (in milliseconds)
+timeouts:
+  tcp: 300000    # 5 minutes
+  udp: 60000     # 1 minute
+  icmp: 30000    # 30 seconds
+
+# Maximum number of concurrent connections to track
+max_connections: 10000
+
+# Rules configuration file
+rules_file: "config/rules.yaml"
+
+# Policies configuration file
+policies_file: "config/policies.yaml"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  directory: "logs"
+  max_file_size: "10MB"
+  retention_days: 7
+
+# Alerting configuration
+alerting:
+  enabled: true
+  channels:
+    - type: "console"
+    # - type: "email"
+    #   smtp_server: "smtp.example.com"
+    #   smtp_port: 587
+    #   from_email: "firewall@example.com"
+    #   to_emails: ["admin@example.com"]
+    # - type: "webhook"
+    #   url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+
+# Zero-Trust configuration
+zerotrust:
+  enabled: true
+  verification_interval_minutes: 5
+  token_max_age_minutes: 60
+  enable_anomaly_detection: true
+
+# Micro-segmentation configuration
+microseg:
+  enabled: true
+
+# WAF configuration
+waf:
+  enabled: true
+  rate_limit:
+    max_requests: 100
+    window_seconds: 60
+
+# Local networks (for determining inbound/outbound)
+local_networks:
+  - "10.0.0.0/8"
+  - "172.16.0.0/12"
+  - "192.168.0.0/16"
+  - "127.0.0.0/8"
+

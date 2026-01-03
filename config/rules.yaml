@@ -1,0 +1,129 @@
+- id: rule_001
+  name: Allow localhost traffic
+  action: allow
+  priority: 1000
+  conditions:
+    src_ip: 127.0.0.1
+    dst_ip: 127.0.0.1
+  log: false
+  enabled: true
+- id: rule_002
+  name: Allow established connections
+  action: allow
+  priority: 900
+  conditions:
+    protocol: any
+  log: false
+  enabled: true
+- id: rule_003
+  name: Block SSH from external
+  action: deny
+  priority: 800
+  conditions:
+    protocol: tcp
+    dst_port: 22
+    src_ip: '!10.0.0.0/8'
+  log: true
+  enabled: true
+- id: rule_004
+  name: Allow HTTP/HTTPS
+  action: allow
+  priority: 700
+  conditions:
+    protocol: tcp
+    dst_port: 80,443
+  log: false
+  enabled: true
+- id: rule_005
+  name: Allow DNS
+  action: allow
+  priority: 600
+  conditions:
+    protocol: udp
+    dst_port: 53
+  log: false
+  enabled: true
+- id: rule_006
+  name: Block SQL injection attempts
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    layer7:
+      protocol: http
+      detect_sql_injection: true
+  log: true
+  enabled: true
+- id: rule_007
+  name: Block XSS attempts
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    layer7:
+      protocol: http
+      detect_xss: true
+  log: true
+  enabled: true
+- id: test_rule_1763983713
+  name: Test Block Port 9999
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    dst_port: '9999'
+  log: true
+  enabled: true
+- id: test_rule_1763983756
+  name: Test Block Port 9999
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    dst_port: '9999'
+  log: true
+  enabled: true
+- id: test_rule_1763983768
+  name: Test Block Port 9999
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    dst_port: '9999'
+  log: true
+  enabled: true
+- id: test_rule_1763983818
+  name: Test Block Port 9999
+  action: deny
+  priority: 500
+  conditions:
+    protocol: tcp
+    dst_port: '9999'
+  log: true
+  enabled: true
+- id: test_rule_1
+  name: Test Rule
+  action: allow
+  priority: 100
+  conditions:
+    protocol: tcp
+    dst_port: '80'
+  log: true
+  enabled: true
+- id: test_rule_7a59e4e1
+  name: Test Rule
+  action: allow
+  priority: 100
+  conditions:
+    protocol: tcp
+    dst_port: '80'
+  log: true
+  enabled: true
+- id: rule_008
+  name: Default deny
+  action: deny
+  priority: 0
+  conditions:
+    protocol: any
+  log: true
+  enabled: true

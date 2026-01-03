@@ -1,0 +1,194 @@
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:09:15 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:09:15 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:09:15 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:09:16 | INFO | Rule Change: add | Rule: test_rule_1 (Test Rule) | User: system
+2025-11-24 14:09:16 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:09:16 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:09:16 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:09:16 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:09:16 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:09:16 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:09:16 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:09:16 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:16 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:16 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:09:16 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:16 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:09:16 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:09:16 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:09:16 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:16 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:09:25 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:27 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:09:27 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:09:27 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:09:27 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:10:18 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:18 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:18 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:10:18 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:10:18 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:18 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:10:18 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:10:18 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:10:18 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:18 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:10:22 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:10:22 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:10:22 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:10:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:10:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:10:23 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:10:23 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:10:23 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:10:23 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:10:23 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:10:23 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:10:23 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:10:23 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:10:23 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:23 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:23 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:10:23 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:10:23 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:23 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:10:23 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:10:23 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:10:23 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:10:23 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:12:12 | INFO | Rule Change: add | Rule: test_rule_7a59e4e1 (Test Rule) | User: system
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:12:30 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:12:30 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:12:30 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:12:31 | INFO | Rule Change: add | Rule: test_rule_fa46c904 (Test Rule) | User: system
+2025-11-24 14:12:31 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:12:31 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:12:32 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:12:32 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:12:32 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:12:33 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:12:33 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:12:33 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:12:33 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:12:33 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:12:33 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:12:33 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:12:33 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:12:33 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:12:33 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:12:33 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:12:33 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:19:59 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:19:59 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:19:59 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:20:00 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:20:00 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:20:00 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:20:00 | INFO | Rule Change: add | Rule: test_rule_4c11cd80 (Test Rule) | User: system
+2025-11-24 14:20:00 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:20:01 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:20:01 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:20:02 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:20:02 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:20:02 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:20:02 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:20:03 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:03 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:03 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:20:03 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:20:03 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:03 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:20:03 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:20:03 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:20:03 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:03 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:20:23 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:20:23 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:20:23 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:20:23 | INFO | Rule Change: add | Rule: test_rule_68afa65f (Test Rule) | User: system
+2025-11-24 14:20:23 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:20:23 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:20:23 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:20:23 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:20:23 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:20:24 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:20:24 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:20:24 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:24 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:24 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:20:24 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:20:24 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:24 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:20:24 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:20:24 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:20:24 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:20:24 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: app_tier (10.0.2.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: db_tier (10.0.3.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App
+2025-11-24 14:21:11 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> app_tier
+2025-11-24 14:21:11 | WARNING | Security Event: segmentation_denied | Severity: MEDIUM | No policy matches for traffic: web_tier -> db_tier
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: admin_network (10.0.10.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: segment_added | Severity: INFO | Network segment added: web_tier (10.0.1.0/24)
+2025-11-24 14:21:11 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Admin to All
+2025-11-24 14:21:11 | INFO | Rule Change: add | Rule: test_rule_557e6195 (Test Rule) | User: system
+2025-11-24 14:21:11 | INFO | Rule Change: add | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:21:11 | INFO | Rule Change: delete | Rule: test_rule_2 (Test Rule 2) | User: system
+2025-11-24 14:21:11 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:21:11 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:21:11 | WARNING | WAF Alert: path_traversal detected | IP: 192.168.1.100 | Path: /../../etc/passwd | Pattern: (\.\./|\.\.\\|\.\.%2f|\.\.%5c)
+2025-11-24 14:21:11 | ERROR | Security Event: waf_ip_blocked | Severity: HIGH | IP blocked by WAF: 192.168.1.200
+2025-11-24 14:21:11 | INFO | Security Event: waf_ip_unblocked | Severity: INFO | IP unblocked by WAF: 192.168.1.200
+2025-11-24 14:21:12 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:21:12 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:21:12 | ERROR | Security Event: ip_mismatch | Severity: HIGH | IP mismatch for identity: user_123
+2025-11-24 14:21:12 | WARNING | Security Event: unknown_identity | Severity: MEDIUM | Unknown identity attempted access: unknown_user
+2025-11-24 14:21:12 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:21:12 | ERROR | Security Event: ip_blocked | Severity: HIGH | IP blocked: 192.168.1.100
+2025-11-24 14:21:12 | ERROR | Security Event: access_denied | Severity: HIGH | Blocked IP attempted access: 192.168.1.100
+2025-11-24 14:21:12 | INFO | Security Event: ip_unblocked | Severity: INFO | IP unblocked: 192.168.1.100
+2025-11-24 14:21:12 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: user_123 from 192.168.1.100
+2025-11-24 14:21:12 | INFO | Security Event: policy_updated | Severity: INFO | Policy updated for identity: user_123

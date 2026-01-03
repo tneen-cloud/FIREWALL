@@ -1,0 +1,19 @@
+2025-11-24 13:44:43 | ERROR | Security Event: config_error | Severity: HIGH | Failed to load initial configuration: Configuration file not found: config/firewall.yaml
+2025-11-24 14:07:47 | INFO | Security Event: policy_added | Severity: INFO | Segmentation policy added: Web to App Tier
+2025-11-24 14:09:55 | ERROR | Security Event: config_error | Severity: HIGH | Failed to load initial configuration: Configuration file not found: config/firewall.yaml
+2025-11-24 14:10:11 | ERROR | Security Event: config_error | Severity: HIGH | Failed to load initial configuration: Configuration file not found: config/firewall.yaml
+2025-11-24 14:10:17 | ERROR | Security Event: config_error | Severity: HIGH | Failed to load initial configuration: Configuration file not found: config/firewall.yaml
+2025-11-24 14:28:33 | INFO | Rule Change: add | Rule: test_rule_1763983713 (Test Block Port 9999) | User: system
+2025-11-24 14:28:33 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: test_user_1763983713 from 192.168.1.50
+2025-11-24 14:29:16 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:29:16 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:29:16 | INFO | Rule Change: add | Rule: test_rule_1763983756 (Test Block Port 9999) | User: system
+2025-11-24 14:29:17 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: test_user_1763983757 from 192.168.1.50
+2025-11-24 14:29:27 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:29:28 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:29:28 | INFO | Rule Change: add | Rule: test_rule_1763983768 (Test Block Port 9999) | User: system
+2025-11-24 14:29:28 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: test_user_1763983768 from 192.168.1.50
+2025-11-24 14:30:17 | WARNING | WAF Alert: sql_injection detected | IP: 192.168.1.100 | Path: /search | Pattern: (?i)(or\s+['\"]?1['\"]?\s*=\s*['\"]?1|or\s+['\"]?1['\"]?\s*=\s*['\"]?1)
+2025-11-24 14:30:18 | WARNING | WAF Alert: xss detected | IP: 192.168.1.100 | Path: /page | Pattern: (?i)(<script[^>]*>|</script>)
+2025-11-24 14:30:18 | INFO | Rule Change: add | Rule: test_rule_1763983818 (Test Block Port 9999) | User: system
+2025-11-24 14:30:20 | INFO | Security Event: identity_registered | Severity: INFO | Identity registered: test_user_1763983820 from 192.168.1.50
